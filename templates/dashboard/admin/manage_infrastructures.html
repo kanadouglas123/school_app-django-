@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Manage Infrastructure{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/manage_structure.css' %}">
+<div class="container mt-5">
+    <h2 class="mb-4 text-center text-primary">School Infrastructure</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for infra in infrastructures %}
+        <div class="col">
+            <div class="card h-100 shadow">
+                {% if infra.image %}
+                <img src="{{ infra.image.url }}" class="card-img-top" alt="{{ infra.name }}">
+                {% else %}
+                <div class="bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="bi bi-image-fill text-muted" style="font-size: 3rem;"></i>
+                </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title text-info">{{ infra.name }}</h5>
+                    <p class="card-text">{{ infra.description }}</p>
+                    <div class="d-flex justify-content-end">
+                        
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <div class="alert alert-info" role="alert">
+                No infrastructure details available. <a href="{% url 'add_infrastructure' %}" class="alert-link">Add New Infrastructure</a>.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+{% endblock %}

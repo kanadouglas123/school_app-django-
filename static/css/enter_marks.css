@@ -1,0 +1,105 @@
+.marks-entry {
+    max-width: 95%;
+    margin: 20px auto;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.marks-entry h1 {
+    text-align: center;
+    font-size: 24px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.marks-entry table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #f9f9f9;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.marks-entry th,
+.marks-entry td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.marks-entry th {
+    background: #3498db;
+    color: white;
+    font-weight: bold;
+}
+
+.marks-entry td input {
+    width: 90%;
+    padding: 6px;
+    font-size: 14px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.marks-entry tr:nth-child(even) {
+    background: #f1f1f1;
+}
+
+.marks-entry .btn {
+    display: block;
+    width: 200px;
+    margin: 20px auto;
+    padding: 10px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background: #2ecc71;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.marks-entry .btn:hover {
+    background: #27ae60;
+}
+
+.marks-entry h3 {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.marks-entry a.btn {
+    text-decoration: none;
+    background: #e74c3c;
+}
+
+.marks-entry a.btn:hover {
+    background: #c0392b;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .marks-entry table {
+        font-size: 12px;
+    }
+    
+    .marks-entry th,
+    .marks-entry td {
+        padding: 6px;
+    }
+
+    .marks-entry td input {
+        width: 80%;
+        font-size: 12px;
+    }
+
+    .marks-entry .btn {
+        width: 100%;
+        font-size: 14px;
+    }
+}

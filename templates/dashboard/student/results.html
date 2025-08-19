@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block title %}Student Results{% endblock %}
+
+{% block content %}
+<section class="results py-8 bg-gradient-to-br from-blue-50 to-gray-100 min-h-screen">
+    <div class="container mx-auto px-4">
+        <h1 class="mb-6 text-3xl font-bold text-center text-blue-700">Results for {{ student.user.username }}</h1>
+        <div class="bg-white shadow-2xl rounded-lg p-6 max-w-5xl mx-auto">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="bg-blue-600 text-white">
+                    <tr>
+                        <th class="p-3">Subject</th>
+                        <th class="p-3 text-center">Mid-Term Marks</th>
+                        <th class="p-3 text-center">End-Term Marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for subject in subjects %}
+                    <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="p-3 font-medium text-gray-800">{{ subject }}</td>
+                        <td class="p-3 text-center">{{ marks_dict|get_item:subject|get_item:'mid_term' }}</td>
+                        <td class="p-3 text-center">{{ marks_dict|get_item:subject|get_item:'end_term' }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="text-center text-gray-500 py-4">
+                            <i class="bi bi-exclamation-triangle-fill me-2 text-yellow-500"></i> No results found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr class="bg-gray-100">
+                        <td class="p-3 font-bold">Total</td>
+                        <td class="p-3 text-center font-bold">{{ total_mid_term }}</td>
+                        <td class="p-3 text-center font-bold">{{ total_end_term }}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

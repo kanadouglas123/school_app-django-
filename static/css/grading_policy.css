@@ -1,0 +1,29 @@
+.grading-policy-section {
+    /* Add any specific styling for the section if needed */
+}
+
+.grading-criteria-list {
+    /* Styles are now inline in the HTML for simplicity, but you can add more here */
+}
+
+.list-group-item {
+    /* Styles are now inline in the HTML for simplicity, but you can add more here */
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.list-group-item:last-child {
+    border-bottom: none;
+}
+
+.fw-bold {
+    font-weight: bold;
+}
+
+.text-primary {
+    color: #007bff; /* Bootstrap primary color */
+}
+
+.text-muted {
+    color: #6c757d; /* Bootstrap muted color */
+}

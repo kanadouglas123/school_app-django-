@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Our School{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+
+<section class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-uppercase" style="color: #007bff;">About <span style="color: #343a40;">Hyper Senior Secondary School</span></h1>
+        <p class="lead text-muted" style="color: #6c757d;">Empowering Minds, Shaping Futures</p>
+        <hr class="w-25 mx-auto border-primary border-2" style="border-color: #007bff !important;">
+    </div>
+
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6">
+            <h2 class="mb-3 fw-semibold" style="color: #28a745;">Our Journey</h2>
+            <p class="text-justify text-secondary" style="color: #495057;">
+                At Hyper Senior Secondary School, we believe in fostering a nurturing and challenging environment where every student can thrive. Founded on the principles of academic excellence, character development, and community engagement, our school has a rich history of shaping young minds into responsible and successful individuals. We are committed to providing a holistic education that goes beyond textbooks, encouraging critical thinking, creativity, and a lifelong love for learning.
+            </p>
+
+            <h2 class="mt-4 mb-3 fw-semibold" style="color: #17a2b8;">Our Guiding Principles</h2>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex align-items-center">
+                    <i class="bi bi-award-fill" style="color: #ffc107; margin-right: 0.5rem; font-size: 1.2em;"></i>
+                    <strong>Academic Excellence:</strong> We are dedicated to providing a rigorous and comprehensive curriculum that prepares students for higher education and future success.
+                </li>
+                <li class="list-group-item d-flex align-items-center">
+                    <i class="bi bi-person-hearts" style="color: #dc3545; margin-right: 0.5rem; font-size: 1.2em;"></i>
+                    <strong>Character and Integrity:</strong> We instill strong ethical values, promoting honesty, respect, and responsibility among our students.
+                </li>
+                <li class="list-group-item d-flex align-items-center">
+                    <i class="bi bi-lightbulb-fill" style="color: #007bff; margin-right: 0.5rem; font-size: 1.2em;"></i>
+                    <strong>Innovation and Critical Thinking:</strong> We encourage students to think creatively, solve problems effectively, and embrace new ideas.
+                </li>
+                <li class="list-group-item d-flex align-items-center">
+                    <i class="bi bi-people-fill" style="color: #28a745; margin-right: 0.5rem; font-size: 1.2em;"></i>
+                    <strong>Community and Collaboration:</strong> We foster a strong sense of community, encouraging teamwork, empathy, and active participation.
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-lg-6 text-center mt-4 mt-lg-0">
+            <img src="{% static 'images/sch2.jpeg' %}" class="img-fluid rounded shadow-lg" alt="School Campus" style="max-height: 450px; object-fit: cover;">
+        </div>
+    </div>
+
+    <div class="row g-4 py-5">
+        <div class="col-md-6">
+            <div class="bg-light p-4 rounded shadow h-100 border-start border-4" style="border-color: #28a745 !important;">
+                <div class="d-flex align-items-center mb-3">
+                    <i class="bi bi-eye-fill" style="color: #28a745; margin-right: 0.8rem; font-size: 1.5em;"></i>
+                    <h3 class="fw-semibold mb-0" style="color: #28a745;">Our Vision</h3>
+                </div>
+                <p class="text-secondary" style="color: #495057;">To be a beacon of educational excellence, inspiring and empowering students to become lifelong learners and responsible global citizens who contribute meaningfully to society.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="bg-light p-4 rounded shadow h-100 border-start border-4" style="border-color: #007bff !important;">
+                <div class="d-flex align-items-center mb-3">
+                    <i class="bi bi-rocket-fill" style="color: #007bff; margin-right: 0.8rem; font-size: 1.5em;"></i>
+                    <h3 class="fw-semibold mb-0" style="color: #007bff;">Our Mission</h3>
+                </div>
+                <p class="text-secondary" style="color: #495057;">To provide a dynamic and inclusive learning environment that fosters academic rigor, character development, and a passion for innovation, preparing students to excel in their chosen paths and make a positive impact on the world.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="py-5 bg-light rounded shadow-sm">
+        <div class="container text-center">
+            <h2 class="mb-4 fw-bold" style="color: #6c757d;">Why Choose Hyper Senior Secondary School?</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="p-3 rounded bg-white shadow-sm h-100">
+                        <i class="bi bi-mortarboard-fill" style="color: #007bff; font-size: 1.5em; margin-bottom: 0.5rem;"></i>
+                        <h5 class="fw-semibold" style="color: #343a40;">Experienced Faculty</h5>
+                        <p class="text-muted small" style="color: #6c757d;">Our dedicated and highly qualified teachers are passionate about education and committed to student success.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 rounded bg-white shadow-sm h-100">
+                        <i class="bi bi-book-half" style="color: #28a745; font-size: 1.5em; margin-bottom: 0.5rem;"></i>
+                        <h5 class="fw-semibold" style="color: #343a40;">Comprehensive Curriculum</h5>
+                        <p class="text-muted small" style="color: #6c757d;">We offer a well-rounded curriculum designed to challenge and engage students, preparing them for future academic pursuits.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 rounded bg-white shadow-sm h-100">
+                        <i class="bi bi-building" style="color: #17a2b8; font-size: 1.5em; margin-bottom: 0.5rem;"></i>
+                        <h5 class="fw-semibold" style="color: #343a40;">Modern Facilities</h5>
+                        <p class="text-muted small" style="color: #6c757d;">Our school boasts state-of-the-art facilities, including well-equipped classrooms, laboratories, and sports grounds.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 rounded bg-white shadow-sm h-100">
+                        <i class="bi bi-people-fill" style="color: #ffc107; font-size: 1.5em; margin-bottom: 0.5rem;"></i>
+                        <h5 class="fw-semibold" style="color: #343a40;">Supportive Community</h5>
+                        <p class="text-muted small" style="color: #6c757d;">We foster a supportive and inclusive school community where students feel valued, respected, and encouraged to reach their full potential.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 rounded bg-white shadow-sm h-100">
+                        <i class="bi bi-stars" style="color: #dc3545; font-size: 1.5em; margin-bottom: 0.5rem;"></i>
+                        <h5 class="fw-semibold" style="color: #343a40;">Extracurricular Activities</h5>
+                        <p class="text-muted small" style="color: #6c757d;">We offer a wide range of extracurricular activities to cater to diverse interests and promote holistic development.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

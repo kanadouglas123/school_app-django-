@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<section class="student-dashboard py-5 bg-light">
+    <div class="container">
+        <h1 class="mb-4 text-primary"><i class="bi bi-person-fill me-2"></i> Welcome, <span class="fw-bold">{{ user.username }}</span></h1>
+        <p class="lead text-info"><i class="bi bi-book-fill me-2"></i> View your classes, assignments, and grades.</p>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-4">
+            <div class="col">
+                <div class="card shadow h-100">
+                    <div class="card-body">
+                        <h3 class="card-title text-success"><i class="bi bi-calendar-week-fill me-2"></i> Your Classes</h3>
+                        <ul class="list-group list-group-flush">
+                           
+                            <li class="list-group-item"><a href="{% url 'student_results' student.id %}" class="nav-link text-secondary"><i class="bi bi-mortarboard-fill me-2"></i> View Exam Results</a></li>
+                            </ul>
+                    </div>
+                </div>
+            </div>
+
+         
+
+            <div class="col">
+                <div class="card shadow h-100">
+                    <div class="card-body">
+                        <h3 class="card-title text-warning"><i class="bi bi-award-fill me-2"></i> Grades</h3>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><a href="{% url 'grading_policy' %}" class="nav-link text-secondary"><i class="bi bi-bar-chart-line-fill me-2"></i> View All Grades</a></li>
+                            </ul>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+
+        <div class="mt-4">
+            <a href="{% url 'logout' %}" class="btn btn-danger"><i class="bi bi-box-arrow-right me-2"></i> Logout</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

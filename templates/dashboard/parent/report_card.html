@@ -1,0 +1,232 @@
+{% load static %}
+{% load custom_filters %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report Card - {{ student.user.username }}</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 1cm;
+            border: 3px solid teal;
+        }
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #ffffff;
+            font-size: 14px;
+            
+        }
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 9px;
+            color: black;
+           
+        }
+        .header img {
+            max-width: 120px;
+            border: 2px solid white;
+            border-radius: 50%;
+        }
+        .header h1 {
+            font-size: 25px;
+            margin: 2px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .header p {
+            font-size: 14px;
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+        /* Student Information */
+        .student-info {
+            padding: 6px;
+            border-radius: 8px;
+        }
+        .student-info p {
+            margin: 8px 0;
+            font-size: 14px;
+            color: #1f2937;
+        }
+        .student-info p strong {
+            color: #1e40af;
+        }
+        /* Table */
+        table {
+            
+            border-collapse: collapse;
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+        }
+        th, td {
+            border: 1px solid #d1d5db;
+            padding: 5px;
+            text-align: center;
+            font-size: 12px;
+        }
+        th {
+            background-color: #2563eb;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        tr:nth-child(even) {
+            background-color: #f3f4f6;
+        }
+        .total {
+            font-weight: bold;
+            background-color: #e5e7eb;
+        }
+        /* Grading Policy */
+        .grading-policy {
+            padding: 6px;
+            background-color: #f9fafb;
+        }
+        .grading-policy h3 {
+            color: #1e40af;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .grading-policy .grade-key {
+            text-align: center;
+        }
+        .grading-policy .grade-key span {
+            font-size: 12px;
+        }
+        /* Grading styles */
+        .grade-a { color: #15803d; font-weight: bold; }
+        .grade-b { color: #1d4ed8; font-weight: bold; }
+        .grade-c { color: #d97706; font-weight: bold; }
+        .grade-d { color: #b91c1c; font-weight: bold; }
+        .grade-f { color: #991b1b; font-weight: bold; }
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding-top: 6px;
+        }
+        .footer p {
+            font-size: 12px;
+            color: #4b5563;
+           
+        }
+        .footer .motto {
+            font-style: italic;
+            color: #1e40af;
+        }
+        .signature {
+            text-align: center;
+        }
+        .signature div {
+            display: inline-block;
+            width: 45%;
+            vertical-align: top;
+        }
+        .signature-line {
+            border-top: 1px solid #333;
+            width: 150px;
+            margin: 10px auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <img src="{% static 'images/school_logo.png' %}" alt="School Logo" onerror="this.style.display='none'">
+        <h1>St. Hyper Senior Secondary School</h1>
+        <p>Academic Report Card</p>
+        <p>P.O. Box 123, Kampala, Uganda | Email: info@sthyperss.ac.ug | Tel: +256 123 456 789</p>
+        <p>Term: {{ "now"|date:"F Y" }}</p>
+    </div>
+
+    <!-- Student Information -->
+    <div class="student-info">
+        <p><strong>Student Name:</strong> {{ student.user.username }}</p>
+        <p><strong>Class:</strong> {{ student.class_name }}</p>
+        <p><strong>Student ID:</strong> {{ student.id }}</p>
+        <p><strong>Academic Year:</strong> {{ academic_year }}</p>
+    </div>
+
+    <!-- Marks Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Mid-Term Marks</th>
+                <th>Grade</th>
+                <th>End-Term Marks</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for subject in subjects %}
+            <tr>
+                <td>{{ subject }}</td>
+                <td>{{ marks_dict|get_item:subject|get_item:'mid_term' }}</td>
+                <td class="{% if marks_dict|get_item:subject|get_item:'mid_term' >= 90 %}grade-a
+                           {% elif marks_dict|get_item:subject|get_item:'mid_term' >= 80 %}grade-b
+                           {% elif marks_dict|get_item:subject|get_item:'mid_term' >= 70 %}grade-c
+                           {% elif marks_dict|get_item:subject|get_item:'mid_term' >= 60 %}grade-d
+                           {% else %}grade-f{% endif %}">
+                    {% if marks_dict|get_item:subject|get_item:'mid_term' >= 90 %}A
+                    {% elif marks_dict|get_item:subject|get_item:'mid_term' >= 80 %}B
+                    {% elif marks_dict|get_item:subject|get_item:'mid_term' >= 70 %}C
+                    {% elif marks_dict|get_item:subject|get_item:'mid_term' >= 60 %}D
+                    {% else %}F{% endif %}
+                </td>
+                <td>{{ marks_dict|get_item:subject|get_item:'end_term' }}</td>
+                <td class="{% if marks_dict|get_item:subject|get_item:'end_term' >= 90 %}grade-a
+                           {% elif marks_dict|get_item:subject|get_item:'end_term' >= 80 %}grade-b
+                           {% elif marks_dict|get_item:subject|get_item:'end_term' >= 70 %}grade-c
+                           {% elif marks_dict|get_item:subject|get_item:'end_term' >= 60 %}grade-d
+                           {% else %}grade-f{% endif %}">
+                    {% if marks_dict|get_item:subject|get_item:'end_term' >= 90 %}A
+                    {% elif marks_dict|get_item:subject|get_item:'end_term' >= 80 %}B
+                    {% elif marks_dict|get_item:subject|get_item:'end_term' >= 70 %}C
+                    {% elif marks_dict|get_item:subject|get_item:'end_term' >= 60 %}D
+                    {% else %}F{% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No results available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr class="total">
+                <td>Total</td>
+                <td>{{ total_mid_term }}</td>
+                <td></td>
+                <td>{{ total_end_term }}</td>
+                <td></td>
+            </tr>
+            <tr class="total">
+                <td>Average</td>
+                <td>{{ average_mid_term|floatformat:2 }}</td>
+                <td></td>
+                <td>{{ average_end_term|floatformat:2 }}</td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <!-- Grading Policy -->
+    <div class="grading-policy">
+        <h3>Grading Policy</h3>
+        <div class="grade-key">
+            <span class="grade-a">A: 90–100 (Excellent)</span>
+            <span class="grade-b">B: 80–89 (Very Good)</span>
+            <span class="grade-c">C: 70–79 (Good)</span>
+            <span class="grade-d">D: 60–69 (Satisfactory)</span>
+            <span class="grade-f">F: Below 60 (Fail)</span>
+        </div>
+    </div>
+
+    
+</body>
+</html>

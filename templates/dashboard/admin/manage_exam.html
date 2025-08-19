@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Manage Exams{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/manage_exams.css' %}">
+<div class="container mt-4">
+    <h2 class="mb-4">Manage Exams</h2>
+    
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Exam Name</th>
+                    <th>Date</th>
+                    <th>Subject</th>
+                    <th>Class</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for exam in exams %}
+                <tr>
+                    <td>{{ exam.name }}</td>
+                    <td>{{ exam.date }}</td>
+                    <td>{{ exam.subject }}</td>
+                    <td>{{ exam.class_name }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center">No exams scheduled yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+/* Container Styling */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* Title Styling */
+.section-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* News List */
+.news-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+/* Individual News Item */
+.news-item {
+    background: #f8f9fa;
+    border-left: 5px solid #007bff;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* News Header */
+.news-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* News Title */
+.news-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #007bff;
+}
+
+/* News Date */
+.news-date {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* News Description */
+.news-description {
+    margin-top: 5px;
+    font-size: 1rem;
+    color: #333;
+}
+
+/* No News Message */
+.no-news {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #888;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .news-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .news-title {
+        font-size: 1.2rem;
+    }
+
+    .news-date {
+        font-size: 0.8rem;
+    }
+}

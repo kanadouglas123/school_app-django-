@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+{% block page_title %}Welcome to the Center of Strong Academics{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+<section class="hero bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 text-center text-lg-start">
+                <h1 class="display-4 fw-bold mb-3">Welcome to Hyper Senior Secondary School</h1>
+                <p class="lead mb-4">Providing quality education for a brighter future, right here in Uganda.</p>
+                <a href="#about" class="btn btn-light btn-lg">Learn More About Us</a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="{% static 'images/sch1.jpeg' %}" alt="School Banner" class="img-fluid rounded shadow-lg" style="max-height: 350px; object-fit: cover;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 text-center">
+                <img src="{% static 'images/school_mission.jpg' %}" alt="Our Mission" class="img-fluid rounded shadow-lg" style="max-height: 300px; object-fit: cover;">
+            </div>
+            <div class="col-lg-6 text-center text-lg-start">
+                <h2 class="text-secondary mb-3">Our Mission</h2>
+                <p class="lead text-muted mb-4">To cultivate a nurturing and challenging learning environment where every student can achieve their full potential academically, socially, and personally. We strive to instill values of integrity, respect, and responsibility, preparing our students to be future leaders and positive contributors to the Ugandan society and the world.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="stats py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-4 text-secondary">Our Impact in Numbers</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            <div class="col">
+                <div class="card shadow h-100 border-primary">
+                    <div class="card-body text-center">
+                        <h3 class="card-title text-primary"><i class="bi bi-people-fill me-2"></i> Total Students</h3>
+                        <p class="card-text display-5 fw-bold">{{ total_students }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow h-100 border-success">
+                    <div class="card-body text-center">
+                        <h3 class="card-title text-success"><i class="bi bi-person-fill me-2"></i> Total Teachers</h3>
+                        <p class="card-text display-5 fw-bold">{{ total_teachers }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow h-100 border-info">
+                    <div class="card-body text-center">
+                        <h3 class="card-title text-info"><i class="bi bi-building-fill me-2"></i> Active Classes</h3>
+                        <p class="card-text display-5 fw-bold">{{ active_classes }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow h-100 border-warning">
+                    <div class="card-body text-center">
+                        <h3 class="card-title text-warning"><i class="bi bi-award-fill me-2"></i> Performance rating</h3>
+                        <p class="card-text display-5 fw-bold">88%</p>
+                        <p class="card-text small text-muted">Last Academic Year</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-4 text-success">Why Choose Hyper Senior Secondary School?</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <div class="col">
+                <div class="card shadow h-100 border-success">
+                    <div class="card-body text-center">
+                        <i class="bi bi-mortarboard-fill text-success display-4 mb-3"></i>
+                        <h5 class="card-title fw-bold">Quality Education</h5>
+                        <p class="card-text text-muted">Experienced and dedicated teachers committed to providing high-quality instruction.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow h-100 border-info">
+                    <div class="card-body text-center">
+                        <i class="bi bi-people-fill text-info display-4 mb-3"></i>
+                        <h5 class="card-title fw-bold">Supportive Community</h5>
+                        <p class="card-text text-muted">A welcoming and inclusive environment fostering collaboration and growth.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow h-100 border-primary">
+                    <div class="card-body text-center">
+                        <i class="bi bi-gear-fill text-primary display-4 mb-3"></i>
+                        <h5 class="card-title fw-bold">Modern Facilities</h5>
+                        <p class="card-text text-muted">Well-equipped classrooms, laboratories, and resources to enhance learning.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow h-100 border-warning">
+                    <div class="card-body text-center">
+                        <i class="bi bi-globe text-warning display-4 mb-3"></i>
+                        <h5 class="card-title fw-bold">Global Perspective</h5>
+                        <p class="card-text text-muted">Preparing students for a globally interconnected world with a broad curriculum.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow h-100 border-danger">
+                    <div class="card-body text-center">
+                        <i class="bi bi-heart-fill text-danger display-4 mb-3"></i>
+                        <h5 class="card-title fw-bold">Student Well-being</h5>
+                        <p class="card-text text-muted">Prioritizing the social, emotional, and physical well-being of every student.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card shadow h-100 border-secondary">
+                    <div class="card-body text-center">
+                        <i class="bi bi-lightbulb-fill text-secondary display-4 mb-3"></i>
+                        <h5 class="card-title fw-bold">Innovation in Learning</h5>
+                        <p class="card-text text-muted">Embracing new technologies and teaching methodologies for effective learning.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<section class="contact py-5">
+    <div class="container text-center">
+        <h2 class="mb-4 text-info">Connect With Us</h2>
+        <p class="">Your inquiries and feedback are important to us.</p>
+        <p class="mb-2"><i class="bi bi-envelope-fill text-primary me-2"></i> Email: <a href="mailto:kanadouglas5@gmail.com" class="text-decoration-none ">kanadouglas5@gmail.com</a></p>
+        <p><i class="bi bi-telephone-fill text-success me-2"></i> Phone: <a href="tel:+256746937568" class="text-decoration-none ">+256 746 937 568</a></p>
+        <p><i class="bi bi-geo-alt-fill text-danger me-2"></i> Location: Buikwe, Lugazi</p>
+        <div class="mt-3">
+            <a href="#" class="btn btn-primary me-2"><i class="bi bi-facebook"></i> Facebook</a>
+            <a href="#" class="btn btn-info me-2"><i class="bi bi-twitter"></i> Twitter</a>
+            <a href="#" class="btn btn-danger"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+        <p class="mt-3 small ">Serving the community of Uganda with dedication and excellence.</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Optional: You can add some basic JavaScript here if needed
+    console.log("Total Students:", {{ total_students }});
+    console.log("Total Teachers:", {{ total_teachers }});
+    console.log("Active Classes:", {{ active_classes }});
+</script>
+{% endblock %}
